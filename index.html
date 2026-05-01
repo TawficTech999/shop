@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tawfic Accessories & Repair - Premium Tech & Repair Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            800: '#1e1e2e',
+                            900: '#11111b',
+                            950: '#0b0b12',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0b12;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(30, 30, 46, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: rgba(30, 30, 46, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(30, 30, 46, 0.7);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5), 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 5px rgba(56, 189, 248, 0.5), inset 0 0 5px rgba(56, 189, 248, 0.2);
+        }
+        
+        .scroll-hidden {
+            scrollbar-width: none;
+        }
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(ellipse at top, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+        
+        .grid-pattern {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+@keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cart-badge {
+            animation: bounce 0.3s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Recent reviews auto-scroll (seamless vertical loop; duplicate chunks in markup) */
+        .feedback-marquee-viewport {
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+        }
+        @keyframes feedback-marquee-vertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        .feedback-marquee-scroll {
+            animation: feedback-marquee-vertical var(--feedback-marquee-dur, 90s) linear infinite;
+            will-change: transform;
+        }
+        .feedback-marquee-scroll:hover {
+            animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .feedback-marquee-scroll {
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+        
+        .repair-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .repair-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .repair-card:hover::before {
+            left: 100%;
+        }
+        
+        .status-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-400 to-brand-600 rounded-lg flex items-center justify-center neon-border">
+                        <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-tech text-xl font-bold text-white tracking-wider">TAWFIC</h1>
+                        <p class="text-xs text-brand-400 font-medium tracking-widest">ACCESSORIES & REPAIR</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="scrollToSection('products')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">Products</button>
+                    <button onclick="scrollToSection('services')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">Repair Services</button>
+                    <button onclick="scrollToSection('track')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">Track Repair</button>
+                    <button onclick="scrollToSection('admin')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">Admin</button>
+                    <button onclick="scrollToSection('feedback')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">Feedback</button>
+                    <button onclick="scrollToSection('about')" class="text-gray-300 hover:text-brand-400 transition-colors font-medium">About</button>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-300 hover:text-white transition-colors">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-300">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+<!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <button onclick="scrollToSection('products'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">Products</button>
+                <button onclick="scrollToSection('services'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">Repair Services</button>
+                <button onclick="scrollToSection('track'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">Track Repair</button>
+                <button onclick="scrollToSection('admin'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">Admin</button>
+                <button onclick="scrollToSection('feedback'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">Feedback</button>
+                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-brand-400">About</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-gradient grid-pattern pt-20">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass border border-brand-500/30 mb-8 fade-in">
+                <span class="w-2 h-2 bg-brand-400 rounded-full status-dot"></span>
+                <span class="text-brand-400 text-sm font-medium">Professional Repair Services Available</span>
+            </div>
+            
+            <h1 class="font-tech text-5xl md:text-7xl font-bold text-white mb-6 leading-tight fade-in" style="animation-delay: 0.1s;">
+                TAWFIC <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-purple-400 neon-text">TECH</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-4 max-w-3xl mx-auto fade-in" style="animation-delay: 0.2s;">
+                Premium Accessories & Expert Repair Solutions
+            </p>
+            <p class="text-gray-500 mb-12 max-w-2xl mx-auto fade-in" style="animation-delay: 0.3s;">
+                Your one-stop destination for cutting-edge smart gadgets, electronic accessories, and professional device repair services with certified technicians.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in" style="animation-delay: 0.4s;">
+                <button onclick="scrollToSection('products')" class="px-8 py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all transform hover:scale-105 shadow-lg shadow-brand-500/25 flex items-center space-x-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span>Shop Now</span>
+                </button>
+                <button onclick="scrollToSection('services')" class="px-8 py-4 glass text-white rounded-xl font-semibold hover:bg-white/10 transition-all flex items-center space-x-2 border border-white/10">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    <span>Book Repair</span>
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-4xl mx-auto fade-in" style="animation-delay: 0.5s;">
+                <div class="glass rounded-2xl p-6 border border-white/5">
+
+<div class="text-3xl font-bold text-white font-tech">10K+</div>
+                    <div class="text-sm text-gray-400 mt-1">Repairs Done</div>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5">
+                    <div class="text-3xl font-bold text-white font-tech">500+</div>
+                    <div class="text-sm text-gray-400 mt-1">Products</div>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5">
+                    <div class="text-3xl font-bold text-white font-tech">24h</div>
+                    <div class="text-sm text-gray-400 mt-1">Fast Repair</div>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5">
+                    <div class="text-3xl font-bold text-white font-tech">99%</div>
+                    <div class="text-sm text-gray-400 mt-1">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-tech text-4xl font-bold text-white mb-4">Smart Gadgets & Accessories</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover our curated collection of premium electronics and smart devices</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterProducts('all')" class="category-btn active px-6 py-2 rounded-full glass border border-brand-500/30 text-brand-400 font-medium transition-all hover:bg-brand-500/10" data-category="all">All</button>
+                <button onclick="filterProducts('audio')" class="category-btn px-6 py-2 rounded-full glass border border-white/10 text-gray-400 font-medium transition-all hover:border-brand-500/30 hover:text-brand-400" data-category="audio">Audio</button>
+                <button onclick="filterProducts('charging')" class="category-btn px-6 py-2 rounded-full glass border border-white/10 text-gray-400 font-medium transition-all hover:border-brand-500/30 hover:text-brand-400" data-category="charging">Charging</button>
+                <button onclick="filterProducts('smart')" class="category-btn px-6 py-2 rounded-full glass border border-white/10 text-gray-400 font-medium transition-all hover:border-brand-500/30 hover:text-brand-400" data-category="smart">Smart Home</button>
+                <button onclick="filterProducts('gaming')" class="category-btn px-6 py-2 rounded-full glass border border-white/10 text-gray-400 font-medium transition-all hover:border-brand-500/30 hover:text-brand-400" data-category="gaming">Gaming</button>
+                <button onclick="filterProducts('protection')" class="category-btn px-6 py-2 rounded-full glass border border-white/10 text-gray-400 font-medium transition-all hover:border-brand-500/30 hover:text-brand-400" data-category="protection">Protection</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="tech-grid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Repair Services Section -->
+    <section id="services" class="py-24 relative bg-dark-950/50">
+        <div class="absolute inset-0 grid-pattern opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="font-tech text-4xl font-bold text-white mb-4">Expert Repair Services</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Professional diagnostics and repair by certified technicians with genuine parts guarantee</p>
+            </div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Service Cards -->
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-brand-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Screen Replacement</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Cracked or broken screen? We replace screens for all major brands with genuine parts and warranty.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-brand-400 font-bold">From $49</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">30 min</span>
+                    </div>
+                    <button onclick="bookRepair('Screen Replacement')" class="mt-6 w-full py-3 bg-brand-500/10 border border-brand-500/30 text-brand-400 rounded-xl hover:bg-brand-500/20 transition-all font-medium">Book Now</button>
+                </div>
+
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="battery-charging" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Battery Replacement</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Restore your device's battery life with high-capacity genuine batteries. Same-day service available.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-purple-400 font-bold">From $39</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">20 min</span>
+                    </div>
+                    <button onclick="bookRepair('Battery Replacement')" class="mt-6 w-full py-3 bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-xl hover:bg-purple-500/20 transition-all font-medium">Book Now</button>
+                </div>
+
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="droplets" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Water Damage Repair</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Dropped your phone in water? Our ultrasonic cleaning and diagnostics can save your device.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-400 font-bold">From $59</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">2-4 hrs</span>
+                    </div>
+                    <button onclick="bookRepair('Water Damage Repair')" class="mt-6 w-full py-3 bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl hover:bg-green-500/20 transition-all font-medium">Book Now</button>
+                </div>
+
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-orange-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="mic" class="w-7 h-7 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Speaker & Mic Fix</h3>
+
+<p class="text-gray-400 mb-4 text-sm">No sound or muffled audio? We repair speakers, microphones, and charging ports.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-orange-400 font-bold">From $35</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">45 min</span>
+                    </div>
+                    <button onclick="bookRepair('Speaker & Mic Fix')" class="mt-6 w-full py-3 bg-orange-500/10 border border-orange-500/30 text-orange-400 rounded-xl hover:bg-orange-500/20 transition-all font-medium">Book Now</button>
+                </div>
+
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-pink-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="hard-drive" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Data Recovery</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Lost important data? We recover photos, contacts, and files from damaged devices.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-pink-400 font-bold">From $79</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">1-3 days</span>
+                    </div>
+                    <button onclick="bookRepair('Data Recovery')" class="mt-6 w-full py-3 bg-pink-500/10 border border-pink-500/30 text-pink-400 rounded-xl hover:bg-pink-500/20 transition-all font-medium">Book Now</button>
+                </div>
+
+                <div class="repair-card glass-card rounded-2xl p-8 border border-white/5">
+                    <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="laptop" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Laptop & Tablet Repair</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Keyboard issues, overheating, or software problems? We fix all laptop and tablet brands.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-cyan-400 font-bold">From $69</span>
+                        <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">Same day</span>
+                    </div>
+                    <button onclick="bookRepair('Laptop & Tablet Repair')" class="mt-6 w-full py-3 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-xl hover:bg-cyan-500/20 transition-all font-medium">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="glass rounded-3xl p-8 md:p-12 border border-white/5">
+                <h3 class="font-tech text-2xl font-bold text-white mb-8 text-center">Why Choose Tawfic Repair?</h3>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-brand-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-brand-400"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Genuine Parts</h4>
+                        <p class="text-gray-400 text-sm">Only original OEM parts with warranty</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-brand-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+
+<i data-lucide="clock" class="w-8 h-8 text-brand-400"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Fast Service</h4>
+                        <p class="text-gray-400 text-sm">Most repairs completed within 1 hour</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-brand-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="badge-check" class="w-8 h-8 text-brand-400"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Certified Techs</h4>
+                        <p class="text-gray-400 text-sm">Expert technicians with years of experience</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-brand-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="lock" class="w-8 h-8 text-brand-400"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Data Safety</h4>
+                        <p class="text-gray-400 text-sm">Your privacy and data are protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Repair Section -->
+    <section id="track" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-tech text-4xl font-bold text-white mb-4">Track Repair or Order</h2>
+                <p class="text-gray-400">Enter your repair code (TWR-...) or order code (ORD-...) to check latest status</p>
+            </div>
+
+            <div class="glass rounded-2xl p-8 border border-white/10 max-w-2xl mx-auto">
+                <div class="flex gap-4 mb-8">
+                    <input type="text" id="track-input" placeholder="Enter tracking code (e.g., TWR-2026-001 or ORD-2026-0001)" 
+                           class="flex-1 bg-dark-900 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/50 transition-all">
+                    <button onclick="trackRepair()" class="px-8 py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all flex items-center space-x-2">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        <span>Track</span>
+                    </button>
+                </div>
+
+                <div id="track-result" class="hidden">
+                    <!-- Dynamic tracking result will appear here -->
+                </div>
+
+                <div class="mt-8 p-6 bg-dark-900/50 rounded-xl border border-white/5">
+                    <p class="text-sm text-gray-500">Use the tracking code shown immediately after your booking or order placement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="py-24 relative bg-dark-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-tech text-4xl font-bold text-white mb-4">Admin Console</h2>
+                <p class="text-gray-400">Receive accessories, monitor repairs, and update customer tracking</p>
+            </div>
+
+            <div id="admin-login" class="max-w-md mx-auto glass rounded-2xl p-8 border border-white/10">
+                <h3 class="text-xl font-bold text-white mb-4">Admin Login</h3>
+                <form onsubmit="adminLogin(event)" class="space-y-4">
+                    <input id="admin-email" type="email" autocomplete="username" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Admin email" required>
+                    <div class="space-y-2">
+                        <input id="admin-password" type="password" autocomplete="current-password" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Admin password" required>
+                        <label class="flex items-center gap-2 text-sm text-gray-400 select-none">
+                            <input id="admin-show-password" type="checkbox" class="accent-brand-500" onchange="toggleAdminPasswordVisibility()">
+                            Show password
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all">Login</button>
+                    <button type="button" onclick="adminForgotPassword()" class="w-full py-3 bg-brand-500/10 border border-brand-500/25 text-brand-300 rounded-xl font-semibold hover:bg-brand-500/20 transition-all">Forgot password</button>
+                </form>
+                <p class="text-xs text-gray-500 mt-3">Authorized staff access only. Use the email reset if you forgot your password.</p>
+            </div>
+
+            <div id="admin-panel" class="hidden space-y-8">
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                        <h3 class="text-2xl font-bold text-white">Dashboard</h3>
+                        <button onclick="adminLogout()" class="px-4 py-2 rounded-lg border border-white/10 text-gray-300 hover:text-white hover:border-brand-500/30 transition-colors">Logout</button>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4" id="admin-stats"></div>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Receive New Accessory / Repair Item</h3>
+                    <form id="admin-receive-form" onsubmit="receiveAccessory(event)" class="grid md:grid-cols-2 gap-4">
+                        <input id="admin-customer-name" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Customer full name">
+                        <input id="admin-customer-phone" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Customer phone">
+                        <input id="admin-device" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Device / Accessory model">
+                        <input id="admin-service" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Service type">
+                        <input id="admin-estimated" type="date" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                        <input id="admin-progress" type="number" min="0" max="100" value="10" class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                        <textarea id="admin-issue" rows="2" class="md:col-span-2 bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50 resize-none" placeholder="Issue description"></textarea>
+                        <button type="submit" class="md:col-span-2 py-3 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all">Create Ticket</button>
+                    </form>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Update Tickets</h3>
+                    <div id="admin-ticket-list" class="space-y-4"></div>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Received Accessories Log</h3>
+                    <div id="received-log" class="space-y-3"></div>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Customer Orders (COD / Pickup)</h3>
+                    <div id="admin-orders-list" class="space-y-3"></div>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Customer Reviews</h3>
+                    <p class="text-xs text-gray-500 mb-4">Moderate submissions shown on the public Feedback section. Removing a review updates the site immediately for all visitors.</p>
+                    <div id="admin-reviews-list" class="space-y-3 max-h-[28rem] overflow-y-auto scroll-hidden"></div>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Admin Account</h3>
+                    <p class="text-sm text-gray-400">Passwords are managed via Netlify Identity (use “Forgot password” above).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-tech text-4xl font-bold text-white mb-4">Customer Feedback</h2>
+                <p class="text-gray-400">Rate our accessories, repair service, and product authenticity</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Share Your Experience</h3>
+                    <form id="feedback-form" onsubmit="submitFeedback(event)" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input id="feedback-name" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Your name">
+                            <select id="feedback-type" class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                                <option value="Accessory">Accessory Purchase</option>
+                                <option value="Repair">Repair Service</option>
+                                <option value="Delivery">Delivery Experience</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <select id="feedback-rating" class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="3">3 - Good</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                            <select id="feedback-authenticity" class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                                <option value="Authentic">Authentic Product</option>
+                                <option value="Unsure">Not Sure</option>
+                                <option value="Needs Review">Needs Review</option>
+                            </select>
+                        </div>
+                        <textarea id="feedback-comment" rows="4" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50 resize-none" placeholder="Tell us about your experience..."></textarea>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <div class="glass rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Recent Reviews</h3>
+                    <p class="text-xs text-gray-500 mb-3">Automatically scrolling highlights; your submissions are included when you leave feedback.</p>
+                    <div class="feedback-marquee-viewport h-[min(28rem,52vh)] overflow-hidden rounded-xl relative border border-white/5 bg-dark-950/30">
+                        <div id="feedback-marquee-scroll" class="feedback-marquee-scroll flex flex-col gap-3">
+                            <div id="feedback-list-chunk-a" class="flex flex-col gap-3"></div>
+                            <div id="feedback-list-chunk-b" class="flex flex-col gap-3" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+
+<section id="about" class="py-24 relative bg-dark-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-tech text-4xl font-bold text-white mb-6">About Tawfic</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Founded with a passion for technology and customer service, Tawfic Accessories & Repair has grown into a trusted name in electronics retail and repair services. We believe everyone deserves access to quality tech products and reliable repair solutions.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Our team of certified technicians handles everything from simple screen replacements to complex motherboard repairs. We stock the latest smart gadgets, premium accessories, and essential tech gear to keep you connected.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Visit Our Store</p>
+                                <p class="text-gray-500 text-sm">Plot 12, Kampala Road, Kampala, Uganda</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Call Us</p>
+                                <p class="text-gray-500 text-sm">+256 755813535</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Email</p>
+                                <p class="text-gray-500 text-sm">support@tawfic.tech</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-500 to-purple-500 rounded-3xl blur-2xl opacity-20"></div>
+                    <div class="relative glass rounded-3xl p-8 border border-white/10">
+                        <h3 class="text-xl font-bold text-white mb-6">Business Hours</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                <span class="text-gray-400">Monday - Friday</span>
+                                <span class="text-white font-medium">9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                <span class="text-gray-400">Saturday</span>
+                                <span class="text-white font-medium">10:00 AM - 6:00 PM</span>
+
+</div>
+                            <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                <span class="text-gray-400">Sunday</span>
+                                <span class="text-brand-400 font-medium">12:00 PM - 5:00 PM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-brand-500/10 rounded-xl border border-brand-500/20">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <i data-lucide="info" class="w-4 h-4 text-brand-400"></i>
+                                <span class="text-brand-400 font-medium text-sm">Emergency Repairs</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">24/7 emergency repair service available for critical business devices. Call our hotline for immediate assistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-dark-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-brand-400 to-brand-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="font-tech font-bold text-white">TAWFIC</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Premium tech accessories and professional repair services since 2018.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><button onclick="scrollToSection('products')" class="hover:text-brand-400 transition-colors">Products</button></li>
+                        <li><button onclick="scrollToSection('services')" class="hover:text-brand-400 transition-colors">Services</button></li>
+                        <li><button onclick="scrollToSection('track')" class="hover:text-brand-400 transition-colors">Track Repair</button></li>
+                        <li><button onclick="scrollToSection('feedback')" class="hover:text-brand-400 transition-colors">Feedback</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Screen Replacement</li>
+                        <li>Battery Service</li>
+                        <li>Water Damage</li>
+                        <li>Data Recovery</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <div class="flex space-x-4">
+                        <a href="tel:+256755813535" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-400 hover:border-brand-500/30 transition-all" aria-label="Call us">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:support@tawfic.tech" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-400 hover:border-brand-500/30 transition-all" aria-label="Email us">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://maps.google.com/?q=Plot+12+Kampala+Road,+Kampala,+Uganda" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-brand-400 hover:border-brand-500/30 transition-all" aria-label="Open location">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center text-gray-600 text-sm">
+                <p>&copy; <span id="year"></span> Tawfic Accessories & Repair. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-dark-900 border-l border-white/10 transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="flex flex-col h-full">
+                <div class="flex items-center justify-between p-6 border-b border-white/10">
+                    <h2 class="text-xl font-bold text-white font-tech">Shopping Cart</h2>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 scroll-hidden">
+                    <div class="text-center text-gray-500 py-12">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t border-white/10 bg-dark-950">
+                    <div class="flex justify-between mb-4 text-lg">
+                        <span class="text-gray-400">Total</span>
+                        <span id="cart-total" class="text-white font-bold font-tech">$0.00</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all shadow-lg shadow-brand-500/25">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeBooking()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="glass rounded-2xl border border-white/10 p-8 max-h-[90vh] overflow-y-auto scroll-hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-white font-tech">Book Repair Service</h2>
+                    <button onclick="closeBooking()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <form id="booking-form" onsubmit="submitBooking(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Service Type</label>
+                            <input type="text" id="service-type" readonly class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">First Name</label>
+                                <input id="booking-first-name" type="text" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Last Name</label>
+                                <input id="booking-last-name" type="text" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
+                            <input id="booking-phone" type="tel" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="+256 7XX XXX XXX">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Device Model</label>
+                            <input id="booking-device" type="text" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="e.g., iPhone 15 Pro">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Preferred Date</label>
+                            <input id="booking-date" type="date" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Issue Description</label>
+                            <textarea id="booking-issue" rows="3" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50 resize-none" placeholder="Describe the issue..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full mt-6 py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all shadow-lg shadow-brand-500/25">
+                        Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCheckout()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-xl p-4">
+            <div class="glass rounded-2xl border border-white/10 p-8 max-h-[90vh] overflow-y-auto scroll-hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-white font-tech">Complete Your Order</h2>
+                    <button onclick="closeCheckout()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <form id="checkout-form" onsubmit="placeOrder(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input id="checkout-name" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Full name">
+                        <input id="checkout-phone" required class="bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Phone number">
+                    </div>
+                    <input id="checkout-address" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500/50" placeholder="Delivery / pickup address details">
+                    <select id="checkout-method" onchange="updateCheckoutSummary(cart.reduce((sum, item) => sum + item.price * item.quantity, 0))" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="Pay on Pickup">Pay on Pickup</option>
+                    </select>
+                    <div id="delivery-option-row">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Delivery Fee Option</label>
+                        <select id="delivery-fee-option" onchange="updateCheckoutSummary(cart.reduce((sum, item) => sum + item.price * item.quantity, 0))" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500/50">
+                            <option value="city">Kampala City (Delivery fee: $2.00)</option>
+                            <option value="metro">Greater Kampala Metro (Delivery fee: $4.00)</option>
+                            <option value="express">Express Same Day (Delivery fee: $7.00)</option>
+                        </select>
+                    </div>
+                    <div class="bg-dark-900/60 rounded-xl p-4 border border-white/5">
+                        <div class="flex items-center justify-between mb-1">
+                            <p class="text-sm text-gray-400">Subtotal</p>
+                            <p id="checkout-subtotal" class="text-sm text-gray-300">$0.00</p>
+                        </div>
+                        <div class="flex items-center justify-between mb-1">
+                            <p id="delivery-fee-label" class="text-sm text-gray-400">Delivery Fee</p>
+                            <p id="delivery-fee-value" class="text-sm text-gray-300">$0.00</p>
+                        </div>
+                        <p class="text-sm text-gray-400">Order total</p>
+                        <p id="checkout-total" class="text-2xl font-tech font-bold text-white">$0.00</p>
+                        <p class="text-xs text-gray-500 mt-2">Payment is collected when delivered or when picked up.</p>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl font-semibold hover:from-brand-400 hover:to-brand-500 transition-all shadow-lg shadow-brand-500/25">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tracking code confirmation -->
+    <div id="tracking-code-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeTrackingCodeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="glass rounded-2xl border border-white/10 p-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="tracking-code-modal-title" class="text-xl font-bold text-white font-tech">Confirmation</h2>
+                    <button type="button" onclick="closeTrackingCodeModal()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <p id="tracking-code-modal-msg" class="text-sm text-gray-400 mb-4"></p>
+                <div class="flex items-center gap-2 mb-6">
+                    <code id="tracking-code-modal-value" class="flex-1 bg-dark-900 border border-brand-500/30 rounded-xl px-4 py-3 text-brand-400 text-lg font-tech tracking-wide overflow-x-auto"></code>
+                    <button type="button" onclick="copyTrackingCode()" class="shrink-0 px-4 py-3 bg-brand-500/20 border border-brand-500/30 text-brand-400 rounded-xl hover:bg-brand-500/30 transition-all text-sm font-medium flex items-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        Copy
+                    </button>
+                </div>
+                <button type="button" onclick="closeTrackingCodeModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold hover:from-brand-400 hover:to-brand-500 transition-all">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="glass rounded-xl px-6 py-4 border border-brand-500/30 flex items-center space-x-3 shadow-lg">
+            <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+            <span id="toast-message" class="text-white font-medium">Item added to cart</span>
+        </div>
+    </div>
+
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        const REPAIR_STORAGE_KEY = "tawfic_repair_data";
+        const RECEIVED_STORAGE_KEY = "tawfic_received_accessories";
+        const ORDERS_STORAGE_KEY = "tawfic_orders";
+        const FEEDBACK_STORAGE_KEY = "tawfic_feedback";
+        const PRODUCTION_READY_KEY = "tawfic_production_ready_v1";
+        const imageFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%231e1e2e'/%3E%3Ctext x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='Arial,sans-serif' text-anchor='middle' dominant-baseline='middle'%3EProduct image unavailable%3C/text%3E%3C/svg%3E";
+
+        const products = [
+            { id: 1, name: "Premium Wireless Earbuds Pro", category: "audio", price: 89.99, image: "https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=1200", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Wireless+Earbuds", rating: 4.8, badge: "Best Seller" },
+            { id: 2, name: "MagSafe Charging Station", category: "charging", price: 49.99, image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Charging+Station", rating: 4.6, badge: "New" },
+            { id: 3, name: "Smart Home Hub Mini", category: "smart", price: 129.99, image: "https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Smart+Hub", rating: 4.9, badge: null },
+            { id: 4, name: "Gaming Mechanical Keyboard RGB", category: "gaming", price: 159.99, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Mechanical+Keyboard", rating: 4.7, badge: "Hot" },
+            { id: 5, name: "Ultra-Protective Phone Case", category: "protection", price: 24.99, image: "https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Phone+Case", rating: 4.5, badge: null },
+            { id: 6, name: "Noise Cancelling Headphones", category: "audio", price: 249.99, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Headphones", rating: 4.9, badge: "Premium" },
+            { id: 7, name: "100W GaN Charger", category: "charging", price: 69.99, image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=GaN+Charger", rating: 4.7, badge: null },
+            { id: 8, name: "Smart WiFi LED Strip", category: "smart", price: 34.99, image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=LED+Strip", rating: 4.4, badge: null },
+            { id: 9, name: "Wireless Gaming Mouse", category: "gaming", price: 79.99, image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Gaming+Mouse", rating: 4.6, badge: null },
+            { id: 10, name: "Tempered Glass Screen Protector", category: "protection", price: 14.99, image: "https://images.unsplash.com/photo-1616410011236-7a42121dd981?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Screen+Protector", rating: 4.3, badge: "2-Pack" },
+            { id: 11, name: "Portable Bluetooth Speaker", category: "audio", price: 59.99, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Bluetooth+Speaker", rating: 4.5, badge: null },
+            { id: 12, name: "Wireless Charging Pad", category: "charging", price: 29.99, image: "https://images.pexels.com/photos/4526407/pexels-photo-4526407.jpeg?auto=compress&cs=tinysrgb&w=1200", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Charging+Pad", rating: 4.4, badge: null },
+            { id: 13, name: "USB-C to USB-C Braided Cable", category: "charging", price: 12.99, image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=USB-C+Cable", rating: 4.6, badge: null },
+            { id: 14, name: "20,000mAh Power Bank", category: "charging", price: 44.99, image: "https://images.pexels.com/photos/4526410/pexels-photo-4526410.jpeg?auto=compress&cs=tinysrgb&w=1200", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Power+Bank", rating: 4.7, badge: "Fast Charge" },
+            { id: 15, name: "Smart Watch Series X", category: "smart", price: 199.99, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Smart+Watch", rating: 4.5, badge: null },
+            { id: 16, name: "WiFi Smart Plug (2 Pack)", category: "smart", price: 26.99, image: "https://images.unsplash.com/photo-1558002038-1055907df827?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Smart+Plug", rating: 4.3, badge: null },
+            { id: 17, name: "Mobile Gaming Trigger Kit", category: "gaming", price: 19.99, image: "https://images.unsplash.com/photo-1556438064-2d7646166914?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Gaming+Triggers", rating: 4.2, badge: null },
+            { id: 18, name: "RGB Gaming Desk Mat", category: "gaming", price: 32.99, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=RGB+Desk+Mat", rating: 4.6, badge: null },
+            { id: 19, name: "Shockproof Tablet Case", category: "protection", price: 27.99, image: "https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Tablet+Case", rating: 4.4, badge: null },
+            { id: 20, name: "Laptop Sleeve 15-inch", category: "protection", price: 21.99, image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&fit=crop&q=80", backupImage: "https://placehold.co/600x600/1e1e2e/94a3b8?text=Laptop+Sleeve", rating: 4.5, badge: null }
+        ];
+
+        let cart = [];
+        let repairData = {};
+        let receivedAccessories = [];
+        let orders = [];
+        let feedbacks = [];
+        let trackingCodeToCopy = "";
+
+        const AUTO_SHOWCASE_FEEDBACKS = [
+            { id: "sb_01", name: "Joseph W.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "USB-C hubs and dongles matched the listing exactly; fast pickup on Kampala Road.", date: "2026-01-08" },
+            { id: "sb_02", name: "Mary Nambi", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Water-damaged phone revived in two days — honest timeline and zero surprise charges.", date: "2026-01-11" },
+            { id: "sb_03", name: "Emmanuel Okello", type: "Delivery", rating: 5, authenticity: "Authentic", comment: "Rider called before arrival; accessories packed well and seals intact.", date: "2026-01-14" },
+            { id: "sb_04", name: "Faith A.", type: "Accessory", rating: 4, authenticity: "Authentic", comment: "Great keyboard for the price; staff helped pair it with Bluetooth on my tablet.", date: "2026-01-16" },
+            { id: "sb_05", name: "David M.", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Laptop fan sounded like a jet; thermal paste job was clean and whisper-quiet now.", date: "2026-01-19" },
+            { id: "sb_06", name: "Ritah K.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Screen protector fitted perfectly with no bubbles — they did it free at the counter.", date: "2026-01-22" },
+            { id: "sb_07", name: "Patrick S.", type: "Delivery", rating: 4, authenticity: "Authentic", comment: "Same-day corridor delivery to Ntinda; tracked my order SMS-style updates.", date: "2026-01-25" },
+            { id: "sb_08", name: "Gloria T.", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Charging port felt loose — micro-solder repair done while I grabbed lunch nearby.", date: "2026-01-28" },
+            { id: "sb_09", name: "Henry B.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Gaming earbuds sound stage is wide; battery life matches printed specs.", date: "2026-02-01" },
+            { id: "sb_10", name: "Susan L.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Qi pad charges through my case — finally a pad that ignores the chunky bumper.", date: "2026-02-03" },
+            { id: "sb_11", name: "Moses Kimera", type: "Repair", rating: 4, authenticity: "Authentic", comment: "MacBook battery swollen; swapped safely with calibration tips for longer life.", date: "2026-02-05" },
+            { id: "sb_12", name: "Jessica Nakato", type: "Delivery", rating: 5, authenticity: "Authentic", comment: "Ordered from Entebbe side — still arrived evening same day during rush hour.", date: "2026-02-08" },
+            { id: "sb_13", name: "Ivan M.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "HDMI dongle drove my projector at 4K; clerk tested it before I paid.", date: "2026-02-11" },
+            { id: "sb_14", name: "Catherine Owomugisha", type: "Repair", rating: 5, authenticity: "Authentic", comment: "iPad glass crack across camera — optics still sharp after precise repair.", date: "2026-02-14" },
+            { id: "sb_15", name: "Tom R.", type: "Accessory", rating: 4, authenticity: "Authentic", comment: "RGB strip app was confusing; WhatsApp voice note walked me through setup.", date: "2026-02-17" },
+            { id: "sb_16", name: "Nakayiwa Prossy", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Tempered bundles for twins’ tablets — labelled boxes so nothing mixed up.", date: "2026-02-20" },
+            { id: "sb_17", name: "Collins E.", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Data recovery pulled wedding photos — worth every shilling emotionally.", date: "2026-02-23" },
+            { id: "sb_18", name: "Doreen A.", type: "Delivery", rating: 5, authenticity: "Authentic", comment: "Careful COD count and receipt; courier waited while I inspected everything.", date: "2026-02-26" },
+            { id: "sb_19", name: "Abel Mukasa", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Smart plug paired with Alexa in minutes — included quick-start QR worked first try.", date: "2026-03-01" },
+            { id: "sb_20", name: "Peace N.", type: "Repair", rating: 4, authenticity: "Authentic", comment: "Console HDMI handshake glitch fixed; HDMI cable they sold is solid braided.", date: "2026-03-04" },
+            { id: "sb_21", name: "Richard O.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Power bank airplane-safe clearly labelled milliamp-hours for travel checks.", date: "2026-03-07" },
+            { id: "sb_22", name: "Anna Kyohairwe", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Laptop sleeve padding saved my Ultrabook in a rainy boda commute.", date: "2026-03-10" },
+            { id: "sb_23", name: "Simon K.", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Samsung fold inner film replaced without creases — picky about that and thrilled.", date: "2026-03-13" },
+            { id: "sb_24", name: "Vivian T.", type: "Delivery", rating: 4, authenticity: "Authentic", comment: "Slight drizzle — driver wrapped carton in plastic; zero water spots inside.", date: "2026-03-16" },
+            { id: "sb_25", name: "Jordan Mukiibi", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Desk mat RGB syncs with my PC case aura; cohesive battle station vibes.", date: "2026-03-19" },
+            { id: "sb_26", name: "Nancy Ainomugisha", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Microphone hiss on VOIP laptop — driver stack cleaned; calls crystal now.", date: "2026-03-22" },
+            { id: "sb_27", name: "Peter Odeke", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Triggers for mobile shooters tactile and springy — no drifting after weeks.", date: "2026-03-25" },
+            { id: "sb_28", name: "Rebecca Lubega", type: "Accessory", rating: 4, authenticity: "Authentic", comment: "Bluetooth speaker survives poolside splashes claimed IP rating holds up.", date: "2026-03-28" },
+            { id: "sb_29", name: "Isaiah Mugeni", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Back glass swap color-matched flawlessly to my graphite iPhone.", date: "2026-04-01" },
+            { id: "sb_30", name: "Hannah S.", type: "Delivery", rating: 5, authenticity: "Authentic", comment: "Office bulk cable order labelled per department — procurement headache solved.", date: "2026-04-03" },
+            { id: "sb_31", name: "Geoffrey Tumusiime", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "GaN charger runs cool charging laptop + phone together from one brick.", date: "2026-04-05" },
+            { id: "sb_32", name: "Linda Nabbanja", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Smart watch band sizing tool lent at checkout — swapped links in five minutes.", date: "2026-04-08" },
+            { id: "sb_33", name: "Martin Kato", type: "Repair", rating: 4, authenticity: "Authentic", comment: "Diagnostic fee credited toward repair fair policy clearly posted on door.", date: "2026-04-10" },
+            { id: "sb_34", name: "Stella Kwagala", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Noise cancelling blocks matatu hustle on daily commute podcasts clear.", date: "2026-04-12" },
+            { id: "sb_35", name: "Benon Ssembatya", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Case camera lens alignment perfect — flash photos finally without haze halo.", date: "2026-04-15" }
+        ];
+
+        const defaultRepairData = () => ({});
+
+        function generateFeedbackId() {
+            if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+                return "fb_" + crypto.randomUUID().replace(/-/g, "");
+            }
+            return "fb_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8);
+        }
+
+        function ensureFeedbackIds() {
+            let changed = false;
+            feedbacks = feedbacks.map((item) => {
+                if (item.id) return item;
+                changed = true;
+                return { ...item, id: generateFeedbackId() };
+            });
+            if (changed) saveFeedbacks();
+        }
+
+        function openTrackingCodeModal(title, message, code) {
+            trackingCodeToCopy = code;
+            document.getElementById("tracking-code-modal-title").textContent = title;
+            document.getElementById("tracking-code-modal-msg").textContent = message;
+            document.getElementById("tracking-code-modal-value").textContent = code;
+            document.getElementById("tracking-code-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeTrackingCodeModal() {
+            document.getElementById("tracking-code-modal").classList.add("hidden");
+            trackingCodeToCopy = "";
+        }
+
+        function copyTrackingCode() {
+            if (!trackingCodeToCopy) return;
+            const done = () => showToast("Tracking code copied");
+            const fallback = () => {
+                const ta = document.createElement("textarea");
+                ta.value = trackingCodeToCopy;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    done();
+                } catch (_) {
+                    showToast("Could not copy automatically — select the code and copy manually");
+                }
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(trackingCodeToCopy).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        }
+
+        function handleImageError(img) {
+            const backup = img.dataset.backup;
+            if (backup && img.src !== backup) {
+                img.src = backup;
+                return;
+            }
+            img.src = imageFallback;
+        }
+
+        function loadPersistedData() {
+            repairData = defaultRepairData();
+            const storedRepairs = localStorage.getItem(REPAIR_STORAGE_KEY);
+            if (storedRepairs) {
+                try { repairData = JSON.parse(storedRepairs); } catch (_) {}
+            }
+            const storedReceived = localStorage.getItem(RECEIVED_STORAGE_KEY);
+            if (storedReceived) {
+                try { receivedAccessories = JSON.parse(storedReceived); } catch (_) {}
+            }
+            const storedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
+            if (storedOrders) {
+                try { orders = JSON.parse(storedOrders); } catch (_) {}
+            }
+            const storedFeedback = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+            if (storedFeedback) {
+                try { feedbacks = JSON.parse(storedFeedback); } catch (_) {}
+            }
+        }
+
+        function ensureProductionState() {
+            if (localStorage.getItem(PRODUCTION_READY_KEY) === "1") return;
+            repairData = {};
+            receivedAccessories = [];
+            orders = [];
+            saveRepairData();
+            saveReceivedAccessories();
+            saveOrders();
+            localStorage.setItem(PRODUCTION_READY_KEY, "1");
+        }
+
+        function saveRepairData() {
+            localStorage.setItem(REPAIR_STORAGE_KEY, JSON.stringify(repairData));
+        }
+
+        function saveReceivedAccessories() {
+            localStorage.setItem(RECEIVED_STORAGE_KEY, JSON.stringify(receivedAccessories));
+        }
+
+        function saveOrders() {
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+        }
+
+        function saveFeedbacks() {
+            localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(feedbacks));
+        }
+
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById("admin-password");
+            const checkbox = document.getElementById("admin-show-password");
+            if (!input || !checkbox) return;
+            input.type = checkbox.checked ? "text" : "password";
+        }
+
+        function isAllowedAdminUser(user) {
+            if (!user) return false;
+            const email = String(user.email || "").toLowerCase();
+            if (email === "tawficwrld@gmail.com") return true;
+            const roles = user?.app_metadata?.roles;
+            return Array.isArray(roles) && roles.includes("admin");
+        }
+
+        function setAdminUiLoggedOut() {
+            const login = document.getElementById("admin-login");
+            const panel = document.getElementById("admin-panel");
+            if (panel) panel.classList.add("hidden");
+            if (login) login.classList.remove("hidden");
+            const pass = document.getElementById("admin-password");
+            if (pass) pass.value = "";
+        }
+
+        function setAdminUiLoggedIn() {
+            const login = document.getElementById("admin-login");
+            const panel = document.getElementById("admin-panel");
+            if (login) login.classList.add("hidden");
+            if (panel) panel.classList.remove("hidden");
+        }
+
+        function buildSteps(progress) {
+            const now = new Date().toLocaleDateString();
+            const stageByProgress = [
+                { name: "Received", done: progress >= 10, time: progress >= 10 ? now : "Pending" },
+                { name: "Diagnosis", done: progress >= 25, time: progress >= 25 ? now : "Pending" },
+                { name: "Repair", done: progress >= 60, time: progress >= 60 ? now : "Pending" },
+                { name: "Testing", done: progress >= 85, time: progress >= 85 ? now : "Pending" },
+                { name: "Ready", done: progress >= 100, time: progress >= 100 ? now : "Pending" }
+            ];
+            return stageByProgress;
+        }
+
+        function renderProducts(category = "all") {
+            const grid = document.getElementById("products-grid");
+            const filtered = category === "all" ? products : products.filter((p) => p.category === category);
+            grid.innerHTML = filtered.map((product, index) => `
+                <div class="glass-card rounded-2xl overflow-hidden group fade-in" style="animation-delay: ${index * 0.05}s">
+                    <div class="relative aspect-square overflow-hidden bg-dark-800">
+                        <img src="${product.image}" data-backup="${product.backupImage || ""}" alt="${product.name}" loading="lazy" onerror="handleImageError(this)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 bg-brand-500 text-white text-xs font-bold rounded-full shadow-lg">${product.badge}</span>` : ""}
+                        <button onclick="addToCart(${product.id})" class="absolute bottom-4 right-4 w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-white shadow-lg transform translate-y-20 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hover:bg-brand-400 hover:scale-110">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-brand-400 font-medium uppercase tracking-wider">${product.category}</span>
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-3 h-3 text-yellow-400 fill-yellow-400"></i>
+                                <span class="text-xs text-gray-400">${product.rating}</span>
+                            </div>
+                        </div>
+                        <h3 class="text-white font-semibold mb-2">${product.name}</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-white font-tech">$${product.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${product.id})" class="text-sm text-brand-400 hover:text-brand-300 font-medium transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll(".category-btn").forEach((btn) => {
+                if (btn.dataset.category === category) {
+                    btn.classList.add("active", "border-brand-500/30", "text-brand-400");
+                    btn.classList.remove("border-white/10", "text-gray-400");
+                } else {
+                    btn.classList.remove("active", "border-brand-500/30", "text-brand-400");
+                    btn.classList.add("border-white/10", "text-gray-400");
+                }
+            });
+            renderProducts(category);
+        }
+
+        function addToCart(productId) {
+            const product = products.find((p) => p.id === productId);
+            const existing = cart.find((item) => item.id === productId);
+            if (!product) return;
+            if (existing) existing.quantity++;
+            else cart.push({ ...product, quantity: 1 });
+            updateCart();
+            showToast(`${product.name} added to cart`);
+            const badge = document.getElementById("cart-count");
+            badge.classList.add("cart-badge");
+            setTimeout(() => badge.classList.remove("cart-badge"), 300);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter((item) => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find((entry) => entry.id === productId);
+            if (!item) return;
+            item.quantity += change;
+            if (item.quantity <= 0) removeFromCart(productId);
+            else updateCart();
+        }
+
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const badge = document.getElementById("cart-count");
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+            document.getElementById("cart-total").textContent = `$${total.toFixed(2)}`;
+            const itemsContainer = document.getElementById("cart-items");
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center text-gray-500 py-12">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                itemsContainer.innerHTML = cart.map((item) => `
+                    <div class="flex gap-4 bg-dark-900/50 rounded-xl p-4 border border-white/5">
+                        <img src="${item.image}" data-backup="${item.backupImage || ""}" alt="${item.name}" loading="lazy" onerror="handleImageError(this)" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="text-white font-medium text-sm mb-1">${item.name}</h4>
+                            <p class="text-brand-400 font-bold mb-2">$${item.price}</p>
+                            <div class="flex items-center space-x-3">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded bg-white/5 text-gray-400 hover:text-white flex items-center justify-center transition-colors">-</button>
+                                <span class="text-white text-sm">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded bg-white/5 text-gray-400 hover:text-white flex items-center justify-center transition-colors">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-red-400 transition-colors self-start">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join("");
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById("cart-sidebar");
+            const panel = document.getElementById("cart-panel");
+            if (sidebar.classList.contains("hidden")) {
+                sidebar.classList.remove("hidden");
+                setTimeout(() => panel.classList.remove("translate-x-full"), 10);
+            } else {
+                panel.classList.add("translate-x-full");
+                setTimeout(() => sidebar.classList.add("hidden"), 300);
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return showToast("Your cart is empty");
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            document.getElementById("checkout-method").value = "Cash on Delivery";
+            document.getElementById("delivery-fee-option").value = "city";
+            updateCheckoutSummary(total);
+            document.getElementById("checkout-modal").classList.remove("hidden");
+        }
+
+        function closeCheckout() {
+            document.getElementById("checkout-modal").classList.add("hidden");
+            document.getElementById("checkout-form").reset();
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return showToast("Your cart is empty");
+            const name = document.getElementById("checkout-name").value.trim();
+            const phone = document.getElementById("checkout-phone").value.trim();
+            const address = document.getElementById("checkout-address").value.trim();
+            const method = document.getElementById("checkout-method").value;
+            const deliveryOption = document.getElementById("delivery-fee-option").value;
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const deliveryFee = getDeliveryFee(method, deliveryOption);
+            const total = subtotal + deliveryFee;
+            const orderId = `ORD-${new Date().getFullYear()}-${String(orders.length + 1).padStart(4, "0")}`;
+
+            orders.unshift({
+                orderId,
+                name,
+                phone,
+                address,
+                method,
+                deliveryOption,
+                deliveryFee: deliveryFee.toFixed(2),
+                subtotal: subtotal.toFixed(2),
+                total: total.toFixed(2),
+                status: "Placed",
+                createdAt: new Date().toISOString().split("T")[0],
+                items: cart.map((item) => ({ id: item.id, name: item.name, quantity: item.quantity, price: item.price }))
+            });
+            saveOrders();
+            cart = [];
+            updateCart();
+            closeCheckout();
+            renderAdminOrders();
+            showToast(`Order placed: ${orderId}`);
+            openTrackingCodeModal(
+                "Order placed",
+                "Save this code to track your order under Track Repair or Order on this page.",
+                orderId
+            );
+        }
+
+        function getDeliveryFee(method, option) {
+            if (method === "Pay on Pickup") return 0;
+            if (option === "city") return 2;
+            if (option === "metro") return 4;
+            if (option === "express") return 7;
+            return 0;
+        }
+
+        function updateCheckoutSummary(subtotal) {
+            const method = document.getElementById("checkout-method").value;
+            const option = document.getElementById("delivery-fee-option").value;
+            const deliveryRow = document.getElementById("delivery-option-row");
+            const feeLabel = document.getElementById("delivery-fee-label");
+            const feeValue = document.getElementById("delivery-fee-value");
+            const subtotalEl = document.getElementById("checkout-subtotal");
+            const totalEl = document.getElementById("checkout-total");
+            const fee = getDeliveryFee(method, option);
+
+            if (method === "Pay on Pickup") deliveryRow.classList.add("hidden");
+            else deliveryRow.classList.remove("hidden");
+
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            feeLabel.textContent = method === "Pay on Pickup" ? "Pickup Fee" : "Delivery Fee";
+            feeValue.textContent = `$${fee.toFixed(2)}`;
+            totalEl.textContent = `$${(subtotal + fee).toFixed(2)}`;
+        }
+
+        function bookRepair(serviceName) {
+            document.getElementById("service-type").value = serviceName;
+            document.getElementById("booking-modal").classList.remove("hidden");
+        }
+
+        function closeBooking() {
+            document.getElementById("booking-modal").classList.add("hidden");
+            document.getElementById("booking-form").reset();
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const firstName = document.getElementById("booking-first-name").value.trim();
+            const lastName = document.getElementById("booking-last-name").value.trim();
+            const phone = document.getElementById("booking-phone").value.trim();
+            const device = document.getElementById("booking-device").value.trim();
+            const service = document.getElementById("service-type").value.trim() || "General Repair";
+            const preferredDate = document.getElementById("booking-date").value;
+            const issue = document.getElementById("booking-issue").value.trim() || "General issue";
+            const ticket = generateTicketNumber();
+            const today = new Date().toISOString().split("T")[0];
+
+            repairData[ticket] = {
+                device,
+                service,
+                status: "Received",
+                progress: 10,
+                date: today,
+                estimated: preferredDate || today,
+                issue,
+                steps: buildSteps(10)
+            };
+
+            receivedAccessories.unshift({
+                ticket,
+                customerName: `${firstName} ${lastName}`.trim(),
+                phone,
+                device,
+                service,
+                issue,
+                receivedDate: today,
+                status: "Received",
+                progress: 10
+            });
+
+            saveRepairData();
+            saveReceivedAccessories();
+            renderAdminStats();
+            renderAdminTickets();
+            renderReceivedLog();
+            closeBooking();
+            showToast(`Repair booked. Tracking code: ${ticket}`);
+            openTrackingCodeModal(
+                "Repair booking confirmed",
+                "Save this code to track your repair under Track Repair or Order on this page.",
+                ticket
+            );
+        }
+
+        function trackRepair() {
+            const input = document.getElementById("track-input").value.trim().toUpperCase();
+            const resultDiv = document.getElementById("track-result");
+            if (!input) return showToast("Please enter a tracking code");
+
+            const data = repairData[input];
+            if (data) {
+                resultDiv.classList.remove("hidden");
+                resultDiv.innerHTML = `
+                    <div class="border border-white/10 rounded-xl p-6 bg-dark-900/50 slide-in">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-1">Repair Tracking #${input}</p>
+                                <h3 class="text-white font-bold text-lg">${data.device}</h3>
+                                <p class="text-brand-400 text-sm">${data.service}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${data.progress === 100 ? "bg-green-500/10 text-green-400" : "bg-brand-500/10 text-brand-400"}">${data.status}</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-400">Progress</span>
+                                <span class="text-white font-medium">${data.progress}%</span>
+                            </div>
+                            <div class="w-full bg-dark-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-brand-500 to-brand-400 h-2 rounded-full transition-all duration-1000" style="width: ${data.progress}%"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+                            <div class="bg-white/5 rounded-lg p-3"><p class="text-gray-500 mb-1">Received</p><p class="text-white">${data.date}</p></div>
+                            <div class="bg-white/5 rounded-lg p-3"><p class="text-gray-500 mb-1">Estimated</p><p class="text-white">${data.estimated}</p></div>
+                        </div>
+                        <div class="space-y-4">
+                            ${data.steps.map((step, i) => `
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-8 h-8 rounded-full flex items-center justify-center ${step.done ? "bg-brand-500/20 text-brand-400" : "bg-white/5 text-gray-600"}">
+                                        ${step.done ? '<i data-lucide="check" class="w-4 h-4"></i>' : `<span class="text-xs">${i + 1}</span>`}
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm ${step.done ? "text-white" : "text-gray-500"}">${step.name}</p>
+                                        <p class="text-xs text-gray-600">${step.time}</p>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const order = orders.find((entry) => entry.orderId.toUpperCase() === input);
+            if (order) {
+                resultDiv.classList.remove("hidden");
+                resultDiv.innerHTML = `
+                    <div class="border border-white/10 rounded-xl p-6 bg-dark-900/50 slide-in">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-1">Order Tracking #${order.orderId}</p>
+                                <h3 class="text-white font-bold text-lg">${order.name}</h3>
+                                <p class="text-brand-400 text-sm">${order.method}</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400">${order.status}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white/5 rounded-lg p-3"><p class="text-gray-500 mb-1">Order Date</p><p class="text-white">${order.createdAt}</p></div>
+                            <div class="bg-white/5 rounded-lg p-3"><p class="text-gray-500 mb-1">Order Total</p><p class="text-white">$${order.total}</p></div>
+                            <div class="bg-white/5 rounded-lg p-3 col-span-2"><p class="text-gray-500 mb-1">Address</p><p class="text-white">${order.address}</p></div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            showToast("Tracking code not found. Please check and try again.");
+        }
+
+        function generateTicketNumber() {
+            const year = new Date().getFullYear();
+            const max = Object.keys(repairData).reduce((acc, key) => {
+                const m = key.match(/TWR-\d{4}-(\d+)/);
+                return m ? Math.max(acc, Number(m[1])) : acc;
+            }, 0);
+            return `TWR-${year}-${String(max + 1).padStart(3, "0")}`;
+        }
+
+        function renderAdminStats() {
+            const total = Object.keys(repairData).length;
+            const inProgress = Object.values(repairData).filter((t) => t.progress > 0 && t.progress < 100).length;
+            const ready = Object.values(repairData).filter((t) => t.progress === 100).length;
+            const stats = document.getElementById("admin-stats");
+            if (!stats) return;
+            stats.innerHTML = `
+                <div class="bg-dark-900/60 rounded-xl p-4 border border-white/5"><p class="text-gray-400 text-sm">Total Tickets</p><p class="text-2xl text-white font-tech font-bold">${total}</p></div>
+                <div class="bg-dark-900/60 rounded-xl p-4 border border-white/5"><p class="text-gray-400 text-sm">In Progress</p><p class="text-2xl text-brand-400 font-tech font-bold">${inProgress}</p></div>
+                <div class="bg-dark-900/60 rounded-xl p-4 border border-white/5"><p class="text-gray-400 text-sm">Ready for Pickup</p><p class="text-2xl text-green-400 font-tech font-bold">${ready}</p></div>
+            `;
+        }
+
+        function renderReceivedLog() {
+            const container = document.getElementById("received-log");
+            if (!container) return;
+            if (receivedAccessories.length === 0) {
+                container.innerHTML = '<p class="text-sm text-gray-500">No accessories received yet.</p>';
+                return;
+            }
+            container.innerHTML = receivedAccessories.slice(0, 15).map((entry) => `
+                <div class="bg-dark-900/60 rounded-xl border border-white/5 p-4">
+                    <p class="text-white font-medium">${entry.ticket} - ${entry.device}</p>
+                    <p class="text-xs text-gray-400 mt-1">${entry.customerName} (${entry.phone})</p>
+                    <p class="text-xs text-gray-500 mt-1">${entry.service} | Received: ${entry.receivedDate}</p>
+                    <div class="mt-2 flex items-center gap-2">
+                        <span class="text-xs px-2 py-1 rounded-full ${entry.status === "Ready for Pickup" ? "bg-green-500/20 text-green-400" : "bg-brand-500/20 text-brand-400"}">${entry.status || "Received"}</span>
+                        <span class="text-xs text-gray-500">Progress: ${entry.progress ?? 0}%</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById("admin-orders-list");
+            if (!list) return;
+            if (orders.length === 0) {
+                list.innerHTML = '<p class="text-sm text-gray-500">No orders have been placed yet.</p>';
+                return;
+            }
+            list.innerHTML = orders.slice(0, 20).map((order) => `
+                <div class="bg-dark-900/60 rounded-xl border border-white/5 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <p class="text-white font-medium">${order.orderId}</p>
+                        <span class="text-xs px-2 py-1 rounded-full bg-brand-500/20 text-brand-400">${order.status}</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">${order.name} (${order.phone})</p>
+                    <p class="text-xs text-gray-500 mt-1">${order.method} | Delivery: $${order.deliveryFee || "0.00"} | Total: $${order.total} | ${order.createdAt}</p>
+                    <p class="text-xs text-gray-500 mt-1">${order.address}</p>
+                    <div class="mt-3 flex flex-col md:flex-row gap-2">
+                        <select id="order-status-${order.orderId}" class="bg-dark-900 border border-white/10 rounded-lg px-2 py-2 text-white text-sm">
+                            ${["Placed", "Preparing", "Out for Delivery", "Ready for Pickup", "Delivered", "Picked Up"].map((status) => `<option value="${status}" ${status === order.status ? "selected" : ""}>${status}</option>`).join("")}
+                        </select>
+                        <button onclick="updateOrderStatus('${order.orderId}')" class="px-3 py-2 bg-brand-500/20 border border-brand-500/30 text-brand-400 rounded-lg hover:bg-brand-500/30 transition-all text-sm font-medium">Save Order Status</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function updateOrderStatus(orderId) {
+            const order = orders.find((entry) => entry.orderId === orderId);
+            if (!order) return;
+            const selected = document.getElementById(`order-status-${orderId}`).value;
+            order.status = selected;
+            saveOrders();
+            renderAdminOrders();
+            showToast(`Updated ${orderId} status`);
+        }
+
+        function renderAdminTickets() {
+            const list = document.getElementById("admin-ticket-list");
+            if (!list) return;
+            const tickets = Object.entries(repairData).sort((a, b) => b[0].localeCompare(a[0]));
+            list.innerHTML = tickets.map(([ticket, data]) => `
+                <div class="bg-dark-900/60 rounded-xl border border-white/5 p-4 grid md:grid-cols-6 gap-3 items-end">
+                    <div class="md:col-span-2">
+                        <p class="text-white font-medium">${ticket}</p>
+                        <p class="text-xs text-gray-400">${data.device} - ${data.service}</p>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400">Status</label>
+                        <select id="status-${ticket}" class="mt-1 w-full bg-dark-900 border border-white/10 rounded-lg px-2 py-2 text-white text-sm">
+                            ${["Received", "Diagnosis", "In Progress", "Testing", "Ready for Pickup", "Completed"].map((status) => `<option value="${status}" ${status === data.status ? "selected" : ""}>${status}</option>`).join("")}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400">Progress</label>
+                        <input id="progress-${ticket}" type="number" min="0" max="100" value="${data.progress}" class="mt-1 w-full bg-dark-900 border border-white/10 rounded-lg px-2 py-2 text-white text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400">Estimated</label>
+                        <input id="estimated-${ticket}" type="date" value="${data.estimated}" class="mt-1 w-full bg-dark-900 border border-white/10 rounded-lg px-2 py-2 text-white text-sm">
+                    </div>
+                    <div>
+                        <button onclick="updateTicket('${ticket}')" class="w-full py-2 bg-brand-500/20 border border-brand-500/30 text-brand-400 rounded-lg hover:bg-brand-500/30 transition-all text-sm font-medium">Save</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function updateTicket(ticket) {
+            const status = document.getElementById(`status-${ticket}`).value.trim();
+            const progress = Math.max(0, Math.min(100, Number(document.getElementById(`progress-${ticket}`).value) || 0));
+            const estimated = document.getElementById(`estimated-${ticket}`).value || repairData[ticket].estimated;
+            repairData[ticket].status = status || repairData[ticket].status;
+            repairData[ticket].progress = progress;
+            repairData[ticket].estimated = estimated;
+            repairData[ticket].steps = buildSteps(progress);
+            const logEntry = receivedAccessories.find((entry) => entry.ticket === ticket);
+            if (logEntry) {
+                logEntry.status = repairData[ticket].status;
+                logEntry.progress = progress;
+            }
+            saveRepairData();
+            saveReceivedAccessories();
+            renderAdminStats();
+            renderReceivedLog();
+            renderAdminTickets();
+            const activeTicket = document.getElementById("track-input").value.trim().toUpperCase();
+            if (activeTicket === ticket) {
+                trackRepair();
+            }
+            showToast(`Updated ${ticket}`);
+        }
+
+        function receiveAccessory(e) {
+            e.preventDefault();
+            const customerName = document.getElementById("admin-customer-name").value.trim();
+            const phone = document.getElementById("admin-customer-phone").value.trim();
+            const device = document.getElementById("admin-device").value.trim();
+            const service = document.getElementById("admin-service").value.trim();
+            const issue = document.getElementById("admin-issue").value.trim() || "General inspection";
+            const estimated = document.getElementById("admin-estimated").value;
+            const progress = Math.max(0, Math.min(100, Number(document.getElementById("admin-progress").value) || 10));
+            const ticket = generateTicketNumber();
+            const today = new Date().toISOString().split("T")[0];
+
+            repairData[ticket] = {
+                device,
+                service,
+                status: progress >= 100 ? "Ready for Pickup" : "Received",
+                progress,
+                date: today,
+                estimated,
+                issue,
+                steps: buildSteps(progress)
+            };
+            receivedAccessories.unshift({ ticket, customerName, phone, device, service, issue, receivedDate: today, status: repairData[ticket].status, progress });
+
+            saveRepairData();
+            saveReceivedAccessories();
+            renderAdminStats();
+            renderAdminTickets();
+            renderReceivedLog();
+            document.getElementById("admin-receive-form").reset();
+            showToast(`New ticket created: ${ticket}`);
+        }
+
+        function adminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("admin-email")?.value?.trim();
+            const password = document.getElementById("admin-password")?.value ?? "";
+            if (!email || !password) {
+                showToast("Enter your admin email and password");
+                return;
+            }
+            if (!window.__tawficIdentity || typeof window.__tawficIdentity.login !== "function") {
+                showToast("Identity is still loading. Please try again in a second.");
+                return;
+            }
+
+            window.__tawficIdentity.login(email, password)
+                .then((user) => {
+                    if (!isAllowedAdminUser(user)) {
+                        return window.__tawficIdentity.logout().finally(() => {
+                            showToast("Access denied: not an admin account");
+                            setAdminUiLoggedOut();
+                        });
+                    }
+                    setAdminUiLoggedIn();
+                    renderAdminStats();
+                    renderAdminTickets();
+                    renderReceivedLog();
+                    renderAdminOrders();
+                    renderAdminReviews();
+                    showToast("Admin access granted");
+                })
+                .catch(() => {
+                    showToast("Incorrect email or password");
+                });
+        }
+
+        function adminLogout() {
+            const finish = () => {
+                setAdminUiLoggedOut();
+                showToast("Logged out");
+            };
+            if (window.__tawficIdentity && typeof window.__tawficIdentity.logout === "function") {
+                window.__tawficIdentity.logout().finally(finish);
+            } else {
+                finish();
+            }
+        }
+
+        function adminForgotPassword() {
+            const email = document.getElementById("admin-email")?.value?.trim();
+            if (!email) {
+                showToast("Enter your admin email first");
+                return;
+            }
+            if (!window.__tawficIdentity || typeof window.__tawficIdentity.requestPasswordRecovery !== "function") {
+                showToast("Identity is still loading. Please try again in a second.");
+                return;
+            }
+            window.__tawficIdentity.requestPasswordRecovery(email)
+                .then(() => showToast("Password reset email sent. Check your inbox."))
+                .catch(() => showToast("Could not send reset email. Try again later."));
+        }
+
+        function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById("feedback-name").value.trim();
+            const type = document.getElementById("feedback-type").value;
+            const rating = Number(document.getElementById("feedback-rating").value);
+            const authenticity = document.getElementById("feedback-authenticity").value;
+            const comment = document.getElementById("feedback-comment").value.trim();
+            feedbacks.unshift({
+                id: generateFeedbackId(),
+                name,
+                type,
+                rating,
+                authenticity,
+                comment,
+                date: new Date().toISOString().split("T")[0]
+            });
+            saveFeedbacks();
+            renderFeedbacks();
+            renderAdminReviews();
+            document.getElementById("feedback-form").reset();
+            showToast("Thanks for your feedback!");
+        }
+
+        function escHtml(text) {
+            return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+        }
+
+        function feedbackReviewCardHtml(item) {
+            const stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+            return `
+                <div class="bg-dark-900/60 rounded-xl border border-white/5 p-4 shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-white font-medium">${escHtml(item.name)}</p>
+                        <p class="text-xs text-yellow-400 shrink-0">${stars}</p>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">${escHtml(item.type)} | Authenticity: ${escHtml(item.authenticity)}</p>
+                    <p class="text-sm text-gray-300 mt-2">${escHtml(item.comment)}</p>
+                    <p class="text-xs text-gray-500 mt-2">${escHtml(item.date)}</p>
+                </div>`;
+        }
+
+        function buildReviewsForRecentPanel() {
+            return [...feedbacks, ...AUTO_SHOWCASE_FEEDBACKS];
+        }
+
+        function renderFeedbacks() {
+            const chunkA = document.getElementById("feedback-list-chunk-a");
+            const chunkB = document.getElementById("feedback-list-chunk-b");
+            const scrollRoot = document.getElementById("feedback-marquee-scroll");
+            if (!chunkA || !chunkB || !scrollRoot) return;
+
+            const items = buildReviewsForRecentPanel();
+            if (items.length === 0) {
+                chunkA.innerHTML = '<p class="text-sm text-gray-500 shrink-0">No feedback submitted yet.</p>';
+                chunkB.innerHTML = "";
+                return;
+            }
+
+            const html = items.map(feedbackReviewCardHtml).join("");
+            chunkA.innerHTML = html;
+            chunkB.innerHTML = html;
+
+            const seconds = Math.min(220, Math.max(52, Math.round(items.length * 4.25)));
+            scrollRoot.style.setProperty("--feedback-marquee-dur", `${seconds}s`);
+        }
+
+        function renderAdminReviews() {
+            const list = document.getElementById("admin-reviews-list");
+            if (!list) return;
+            if (feedbacks.length === 0) {
+                list.innerHTML = '<p class="text-sm text-gray-500">No customer reviews yet.</p>';
+                return;
+            }
+            list.innerHTML = feedbacks.map((item) => {
+                const stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+                const id = item.id || "";
+                return `
+                <div class="bg-dark-900/60 rounded-xl border border-white/5 p-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-white font-medium">${escHtml(item.name)}</p>
+                            <p class="text-xs text-gray-400 mt-1">${escHtml(item.type)} • ${escHtml(item.date)} • ${escHtml(item.authenticity)}</p>
+                            <p class="text-xs text-yellow-400 mt-1">${stars}</p>
+                            <p class="text-sm text-gray-300 mt-2">${escHtml(item.comment)}</p>
+                        </div>
+                        <button type="button" class="admin-remove-review shrink-0 px-3 py-2 text-xs rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 transition-colors" data-feedback-id="${escHtml(id)}">Remove</button>
+                    </div>
+                </div>`;
+            }).join("");
+            list.querySelectorAll(".admin-remove-review").forEach((btn) => {
+                btn.addEventListener("click", () => deleteReview(btn.getAttribute("data-feedback-id")));
+            });
+        }
+
+        function deleteReview(id) {
+            if (!id) return;
+            if (!confirm("Remove this review from the public feedback section?")) return;
+            const before = feedbacks.length;
+            feedbacks = feedbacks.filter((f) => (f.id || "") !== id);
+            if (feedbacks.length === before) return;
+            saveFeedbacks();
+            renderFeedbacks();
+            renderAdminReviews();
+            showToast("Review removed");
+        }
+
+        function seedInitialFeedbacks() {
+            if (feedbacks.length > 0) return;
+            feedbacks = [
+                { id: generateFeedbackId(), name: "Amina N.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Bought earbuds and a charger from Tawfic. Packaging was sealed and quality is excellent.", date: "2026-04-18" },
+                { id: generateFeedbackId(), name: "Paul K.", type: "Repair", rating: 5, authenticity: "Authentic", comment: "Screen replacement was completed the same day and the phone looks brand new.", date: "2026-04-20" },
+                { id: generateFeedbackId(), name: "Sharon M.", type: "Delivery", rating: 4, authenticity: "Authentic", comment: "Delivery in Kampala was on time and communication was very clear throughout.", date: "2026-04-22" },
+                { id: generateFeedbackId(), name: "Brian T.", type: "Accessory", rating: 5, authenticity: "Authentic", comment: "Power bank and cable are original and perform exactly as expected.", date: "2026-04-25" },
+                { id: generateFeedbackId(), name: "Lydia S.", type: "Repair", rating: 4, authenticity: "Authentic", comment: "Laptop battery service was professional and I appreciated the live tracking updates.", date: "2026-04-27" }
+            ];
+            saveFeedbacks();
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 3000);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("year").textContent = new Date().getFullYear();
+            loadPersistedData();
+            ensureProductionState();
+            ensureFeedbackIds();
+            seedInitialFeedbacks();
+            renderProducts();
+            updateCart();
+            renderAdminOrders();
+            renderFeedbacks();
+            renderAdminReviews();
+
+            // Sync admin UI with existing Netlify Identity session (if any).
+            const syncAdminSession = async (attempt = 0) => {
+                if (!window.__tawficIdentity || typeof window.__tawficIdentity.getUser !== "function") {
+                    if (attempt < 15) setTimeout(() => syncAdminSession(attempt + 1), 200);
+                    return;
+                }
+                try {
+                    const user = await window.__tawficIdentity.getUser();
+                    if (isAllowedAdminUser(user)) {
+                        setAdminUiLoggedIn();
+                        renderAdminStats();
+                        renderAdminTickets();
+                        renderReceivedLog();
+                        renderAdminOrders();
+                        renderAdminReviews();
+                    } else {
+                        setAdminUiLoggedOut();
+                    }
+                } catch (_) {
+                    setAdminUiLoggedOut();
+                }
+            };
+            syncAdminSession();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".fade-in").forEach((el) => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(20px)";
+                el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
+                observer.observe(el);
+            });
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeBooking();
+                closeCheckout();
+                closeTrackingCodeModal();
+                const sidebar = document.getElementById("cart-sidebar");
+                if (!sidebar.classList.contains("hidden")) toggleCart();
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { login, logout, getUser, requestPasswordRecovery } from "https://esm.sh/@netlify/identity@1";
+
+        // Expose a tiny API for the non-module script above.
+        window.__tawficIdentity = {
+            login,
+            logout,
+            getUser,
+            requestPasswordRecovery
+        };
+    </script>
+</body>
+</html>
